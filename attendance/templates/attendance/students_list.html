@@ -1,0 +1,28 @@
+<h2>All Students</h2>
+
+<a href="{% url 'add_student' %}" style="color: blue; text-decoration: underline;">Add New Student</a>
+
+{% if students %}
+    <table border="1" style="border-collapse: collapse; margin-top: 20px; width: 100%;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px;">ID</th>
+                <th style="padding: 10px;">Name</th>
+                <th style="padding: 10px;">Classroom</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td style="padding: 10px;">{{ student.id }}</td>
+                <td style="padding: 10px;">{{ student.name }}</td>
+                <td style="padding: 10px;">{{ student.classroom }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <p style="margin-top: 20px;"><strong>Total Students: {{ students.count }}</strong></p>
+{% else %}
+    <p style="color: #666; margin-top: 20px;">No students found. <a href="{% url 'add_student' %}">Add the first student</a></p>
+{% endif %}

@@ -1,0 +1,54 @@
+<h2>Mark Attendance</h2>
+
+<a
+  href="{% url 'add_student' %}"
+  style="color: blue; text-decoration: underline"
+  >Add New Student</a
+>
+
+{% if students %}
+<form method="post">
+  {% csrf_token %}
+  <table
+    border="1"
+    cellpadding="5"
+    style="margin-top: 20px; border-collapse: collapse; width: 100%"
+  >
+    <thead>
+      <tr style="background-color: #f2f2f2">
+        <th style="padding: 10px">Student Name</th>
+        <th style="padding: 10px">Classroom</th>
+        <th style="padding: 10px">Present?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td style="padding: 10px">{{ student.name }}</td>
+        <td style="padding: 10px">{{ student.classroom }}</td>
+        <td style="padding: 10px; text-align: center">
+          <input type="checkbox" name="present_{{ student.id }}" />
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <br />
+  <button
+    type="submit"
+    style="
+      padding: 15px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    "
+  >
+    Submit Attendance
+  </button>
+</form>
+{% else %}
+<p style="color: #666; margin-top: 20px">
+  No students found. <a href="{% url 'add_student' %}">Add students first</a>
+</p>
+{% endif %}

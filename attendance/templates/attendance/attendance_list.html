@@ -1,0 +1,38 @@
+<h2>Attendance List</h2>
+
+<a href="{% url 'add_student' %}" style="color: blue; text-decoration: underline;">Add Student</a> | 
+<a href="{% url 'mark_attendance' %}" style="color: blue; text-decoration: underline;">Mark Attendance</a> |
+<a href="{% url 'students_list' %}" style="color: blue; text-decoration: underline;">View Students</a>
+
+{% if attendance_records %}
+<table border="1" cellpadding="5" style="margin-top: 20px; border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th style="padding: 10px;">Student Name</th>
+            <th style="padding: 10px;">Classroom</th>
+            <th style="padding: 10px;">Date</th>
+            <th style="padding: 10px;">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in attendance_records %}
+        <tr>
+            <td style="padding: 10px;">{{ record.student.name }}</td>
+            <td style="padding: 10px;">{{ record.student.classroom }}</td>
+            <td style="padding: 10px;">{{ record.date }}</td>
+            <td style="padding: 10px; text-align: center;">
+                {% if record.present %}
+                    <span style="color: green; font-weight: bold;">Present</span>
+                {% else %}
+                    <span style="color: red; font-weight: bold;">Absent</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p style="margin-top: 20px;"><strong>Total Records: {{ attendance_records.count }}</strong></p>
+{% else %}
+<p style="color: #666; margin-top: 20px;">No attendance records found. <a href="{% url 'mark_attendance' %}">Mark attendance first</a></p>
+{% endif %}
